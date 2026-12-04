@@ -26,7 +26,7 @@ The Bayes risk ($R^*$), determined solely by the aleatoric uncertainty of $\math
     R^* := \inf_{h \in \mathcal{H}_{all}} R(h).
 \end{equation}
 
-Direct minimization of Eq.~(\ref{eq:expected_risk}) is intractable. The distribution $\mathbb{P}$ is unknown, so in practice we observe only a finite sample $\mathcal{S} = \{(x_i, y_i)\}_{i=1}^N$ drawn i.i.d.\ from $\mathbb{P}$, from which the classifier must be constructed; moreover, empirical risk minimization over $\mathcal{H}_{all}$ with a discrete cost loss is computationally hard in general. We therefore decompose the hypothesis $h$ into a \textit{probability estimator} $\hat{\mathbf{p}}$ and a \textit{decision rule} $\delta$, so that $h(x) = \delta(\hat{\mathbf{p}}(x))$ (Figure~\ref{fig:pipeline}).
+Direct minimization of Eq.~(\ref{eq:expected_risk}) is intractable. The distribution $\mathbb{P}$ is unknown, so in practice we observe only a finite sample $\mathcal{S} = \{(x_i, y_i)\}_{i=1}^N$ drawn i.i.d.\ from $\mathbb{P}$, from which the classifier must be constructed; moreover, empirical risk minimization over $\mathcal{H}_{all}$ with a discrete cost loss is computationally hard in general. We therefore decompose the hypothesis $h$ into a \textit{probability estimator} $\hat{\mathbf{p}}$ and a \textit{decision rule} $\delta$, so that $h(x) = \delta(\hat{\mathbf{p}}(x))$, where $\hat{\mathbf{p}}$ takes values in the probability simplex $\Delta^{K-1}$ of probability vectors over the $K$ classes (Figure~\ref{fig:pipeline}).
 
 \begin{figure}[H]
     \centering
@@ -39,7 +39,7 @@ Direct minimization of Eq.~(\ref{eq:expected_risk}) is intractable. The distribu
     \item Decision stage: A decision rule $\delta: \Delta^{K-1} \to \mathcal{Y}$ maps the estimated probability vector to a discrete class label to satisfy a risk-minimization objective.
 \end{enumerate}
 
-The decomposition is sound when $\hat{\mathbf{p}}$ converges to the true conditional class probabilities. In finite-sample regimes or under model misspecification, $\hat{\mathbf{p}}$ deviates from $\boldsymbol{\eta}$ and the standard decision rules become suboptimal. The resulting excess risk (the gap between the decomposed classifier's risk and the Bayes risk) is analyzed in Section~\ref{sec:excess_risk_miscalibration}.
+The decomposition is sound when $\hat{\mathbf{p}}(x)$ converges to the vector $\boldsymbol{\eta}(x)$ of true conditional class probabilities, whose $k$-th entry is $\mathbb{P}(Y = k \mid X = x)$. In finite-sample regimes or under model misspecification, $\hat{\mathbf{p}}$ deviates from $\boldsymbol{\eta}$ and the standard decision rules become suboptimal. The resulting excess risk (the gap between the decomposed classifier's risk and the Bayes risk) is analyzed in Section~\ref{sec:excess_risk_miscalibration}.
 
 \section{Inference: conditional probability estimation}\label{sec:inference}
 

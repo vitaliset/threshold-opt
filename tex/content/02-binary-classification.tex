@@ -141,13 +141,13 @@ where $C_{y_i, k}$ denotes the cost of predicting class $k$ given the true label
 
 Since $\hat{R}(\tau)$ is piecewise-constant with jumps only at the distinct predicted scores, only finitely many candidate thresholds need to be evaluated \citep{provost2001robust}. In practice we approximate this by evaluating $\hat{R}$ over a uniform grid of $G$ thresholds,
 \begin{equation}
-    \mathcal{T} = \left\{ \frac{g}{G-1} \;\middle|\; g \in \{0, \dots, G-1\} \right\} \subset [0,1],
+    \mathcal{T} = \left\{ \tau_g = \frac{g}{G-1} \;\middle|\; g \in \{0, \dots, G-1\} \right\} \subset [0,1],
 \end{equation}
 and returning
 \begin{equation}
     \hat{\tau} = \underset{\tau \in \mathcal{T}}{\mathrm{argmin}} \; \hat{R}(\tau).
 \end{equation}
-For each candidate $\tau_k \in \mathcal{T}$, the confusion counts are computed simultaneously for all $k$ via broadcasting, so evaluating all $G$ candidates costs $G\,m$ confusion-count updates and is vectorization-friendly.
+For each candidate $\tau_g \in \mathcal{T}$, the confusion counts are computed simultaneously for all $g$ via broadcasting, so evaluating all $G$ candidates costs $G\,m$ confusion-count updates and is vectorization-friendly.
 
 
 \subsection{Cross-validated threshold optimization}\label{sec:cv_threshold}
@@ -158,7 +158,7 @@ For each fold $k$, the estimator $\hat{p}_{-k}$ is trained on $\mathcal{D}_{trai
 \[ \hat{R}_{CV}(\tau) = \frac{1}{F} \sum_{k=1}^F \hat{R}_k(\tau), \]
 and the selected threshold minimizes this average,
 \[ \tau_{emp} = \underset{\tau \in \mathcal{T}}{\mathrm{argmin}} \,\, \hat{R}_{CV}(\tau). \]
-Averaging across splits reduces sensitivity to any single held-out fold. Once $\tau_{emp}$ is determined, the final estimator $\hat{p}$ is retrained on all of $\mathcal{D}_{train}$. A cross-validated threshold tuner of this kind is available in scikit-learn as \texttt{TunedThresholdClassifierCV} (added in version 1.5) \citep{pedregosa2011scikit}, which selects the decision threshold of a binary classifier against a user-supplied scoring function, with $5$-fold stratified cross-validation by default.
+Averaging across splits reduces sensitivity to any single held-out fold. Once $\tau_{emp}$ is determined, the final estimator $\hat{p}$ is retrained on all of $\mathcal{D}_{train}$. The threshold is thus selected for estimators trained on a fraction $(F-1)/F$ of $\mathcal{D}_{train}$ and applied to one trained on all of it; when the estimator's scores shift with the training-set size, the threshold that is best for the final estimator can differ from $\tau_{emp}$. A cross-validated threshold tuner of this kind is available in scikit-learn as \texttt{TunedThresholdClassifierCV} (added in version 1.5) \citep{pedregosa2011scikit}, which selects the decision threshold of a binary classifier against a user-supplied scoring function, with $5$-fold stratified cross-validation by default.
 
 \section{Capacity of the binary decision and calibration classes}\label{sec:binary_sample_complexity}
 
