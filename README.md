@@ -6,6 +6,24 @@ Given a trained classifier and a cost matrix (or metric objective), `threshold_o
 
 This library is part of a [master's dissertation](https://github.com/vitaliset/threshold-opt/blob/main/tex/carlo_master.tex) on multiclass threshold optimization. The full experiment pipeline lives in [`experiments/`](https://github.com/vitaliset/threshold-opt/blob/main/experiments/README.md).
 
+## Citation
+
+If you use this library or its results, cite the dissertation:
+
+```bibtex
+@mastersthesis{lemos2026argmax,
+  author  = {Carlo Domenico Longo de Lemos},
+  title   = {Argmax is not enough: empirical threshold and partition optimization for binary and multiclass classification},
+  school  = {Instituto de Matemática, Estatística e Ciência da Computação, Universidade de São Paulo},
+  address = {São Paulo, Brazil},
+  year    = {2026},
+  type    = {Master's dissertation},
+  url     = {https://github.com/vitaliset/threshold-opt},
+}
+```
+
+Lemos, C. D. L. (2026). *Argmax is not enough: empirical threshold and partition optimization for binary and multiclass classification* [Master's dissertation, Universidade de São Paulo]. https://github.com/vitaliset/threshold-opt
+
 ## Install
 
 ```bash
